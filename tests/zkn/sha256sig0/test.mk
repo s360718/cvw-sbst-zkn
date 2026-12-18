@@ -1,2 +1,0 @@
-REQUIRES = zknh
-MAX_CYCLES = 600
