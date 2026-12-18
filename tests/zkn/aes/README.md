@@ -13,8 +13,12 @@ forms, first with a zero `rs1` and then with varying non-zero `rs1` values. Ever
 result contributes to one rotating SBST signature.
 
 ## Results
+| Configuration | Cycles | Fault list | Coverage (prime faults) |
+|---|---|---|---|
+| `crypto` | 267 | `faults/zkn.sff`, 9061 prime faults (17736 in all) | 42.46 %, alone (`TESTS=zkn/example`, whole program 1250 cycles) |
+| `crypto` | 53096 | `faults/zkn.sff`, 9061 prime faults (17736 in all) | 97.23 %, all tests (`TESTS=zkn/aes zkn/sha256 zkn/sha512`, whole program 55362 cycles) |
+| `crypto` | 33616 | `faults/zkn.sff`, 9061 prime faults (17736 in all) | 65.13 %, alone (`TESTS=zkn/aes`, whole program 34588 cycles) |
 
-## What remains, and why
 
 ## Use of AI tools
 
