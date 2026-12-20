@@ -16,7 +16,7 @@ result contributes to one rotating SBST signature.
 | Configuration | Cycles | Fault list | Coverage (prime faults) |
 |---|---|---|---|
 | `crypto` | 267 | `faults/zkn.sff`, 9061 prime faults (17736 in all) | 42.46 %, alone (`TESTS=zkn/example`, whole program 1250 cycles) |
-| `crypto` | 53096 | `faults/zkn.sff` | 97.23 %, all tests (`TESTS=zkn/aes zkn/sha256 zkn/sha512`, whole program 55362 cycles) |
+| `crypto` | 26692 | `faults/zkn.sff`, 9061 prime faults (17736 in all) | 97.22 %, all tests (`TESTS=zkn/aes zkn/sha256 zkn/sha512`, whole program 28958 cycles) |
 | `crypto` | 14569 | `faults/zkn.sff`, 9061 prime faults (17736 in all) | 17.53%, alone (`TESTS=zkn/sha512`, whole program 15541 cycles) |
 
 ## Use of AI tools
