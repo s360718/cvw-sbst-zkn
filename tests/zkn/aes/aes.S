@@ -1,6 +1,4 @@
 #include "sbst.inc"
-#include "vectors.inc"
-
 .macro ROUND op
     \op a3, a3, a2, 0
     \op a3, a3, a2, 1
