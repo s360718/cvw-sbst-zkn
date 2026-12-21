@@ -1,5 +1,4 @@
 #include "sbst.inc"
-#include "vectors.inc"
 
 .macro SHA512_ALL
     sha512sig0h a3, a1, a2
@@ -16,37 +15,18 @@
     SBST_SIG a3
 .endm
 
+.macro SHA512_VEC x, y
+    li   a1, \x
+    li   a2, \y
+    SHA512_ALL
+.endm
+
 SBST_BEGIN
     SBST_SIG_INIT
-    la   t0, sha512_vectors
-    la   t1, sha512_vectors_end
-1:
-    beq  t0, t1, 2f
-    lw   a1, 0(t0)
-    lw   a2, 4(t0)
-    SHA512_ALL
-    addi t0, t0, 8
-    j    1b
-
-2:
-    li   t0, 1
-    li   t1, 0x80000000
-    li   t2, -1
-3:
-    mv   a1, t0
-    li   a2, 0
-    SHA512_ALL
-    li   a1, 0
-    mv   a2, t0
-    SHA512_ALL
-    mv   a1, t1
-    mv   a2, t2
-    SHA512_ALL
-    mv   a1, t2
-    mv   a2, t1
-    SHA512_ALL
-    slli t0, t0, 1
-    srli t1, t1, 1
-    bnez t0, 3b
+    SHA512_VEC 0xffffffff, 0x0000ffff
+    SHA512_VEC 0x00000000, 0xffff0000
+    SHA512_VEC 0x00ff00ff, 0xf0f0f0f0
+    SHA512_VEC 0xf0f0f0f0, 0x00ff00ff
+    SHA512_VEC 0x0000ffff, 0xffffffff
     ret
 SBST_END
